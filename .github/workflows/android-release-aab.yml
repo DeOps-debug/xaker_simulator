@@ -45,13 +45,13 @@ jobs:
           variables = Path("android/variables.gradle")
           text = variables.read_text()
           for key in ("compileSdkVersion", "targetSdkVersion"):
-              text, count = re.subn(rf"({key}\\s*=\\s*)\\d+", rf"\\g<1>36", text)
+              text, count = re.subn(rf"({key}\s*=\s*)\d+", rf"\g<1>36", text)
               if count != 1:
                   raise SystemExit(f"Cannot set {key} to API 36")
           variables.write_text(text)
           gradle = Path("android/app/build.gradle")
           text = gradle.read_text()
-          text, count = re.subn(r"(versionCode\\s+)\\d+", rf"\\g<1>{os.environ['BUILD_NUMBER']}", text, count=1)
+          text, count = re.subn(r"(versionCode\s+)\d+", rf"\g<1>{os.environ['BUILD_NUMBER']}", text, count=1)
           if count != 1:
               raise SystemExit("Cannot set Android versionCode")
           gradle.write_text(text)
@@ -84,7 +84,7 @@ jobs:
           import re
           p = Path("android/app/build.gradle")
           s = p.read_text()
-          s = re.sub(r"(android\\s*\\{)", r"""\\1
+          s = re.sub(r"(android\s*\{)", r"""\1
               signingConfigs {
                   release {
                       storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
@@ -94,7 +94,7 @@ jobs:
                   }
               }
           """, s, count=1)
-          s, count = re.subn(r"(buildTypes\\s*\\{\\s*release\\s*\\{)", r"\\1\\n            signingConfig signingConfigs.release", s, count=1)
+          s, count = re.subn(r"(buildTypes\s*\{\s*release\s*\{)", r"\1\n            signingConfig signingConfigs.release", s, count=1)
           if count != 1:
               raise SystemExit("Cannot attach release signing configuration")
           p.write_text(s)
