@@ -82,6 +82,6 @@ test('Android preview targets API 36 required for new Google Play apps in 2026',
  const y=read('.github/workflows/android-preview.yml');
  assert.ok(y.includes('platforms;android-36 build-tools;36.0.0'));
  assert.ok(y.includes('compileSdkVersion')&&y.includes('targetSdkVersion'));
- assert.ok(y.includes('\\\\s*=\\\\s*'));
- assert.ok(y.includes('\\\\g<1>36'));
+ assert.ok(y.includes('re.subn(pattern'));
+ assert.ok(y.includes('API 36'));
 });
