@@ -35,3 +35,5 @@ This stage keeps the existing game controller and save format working while intr
 
 ## Verification
 Run `npm run test:game` with Node.js 20+. The smoke suite checks JavaScript syntax, catalog/world data, icon references, runtime script order, service-worker precache and the core progression gates.
+
+- `systems/hardware.js` — socket, RAM-generation, PSU wattage, cooling and compute-score model; inventory supports replacing installed parts.
