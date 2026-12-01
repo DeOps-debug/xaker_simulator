@@ -1,0 +1,119 @@
+name: Prepare signed XAKER SIMULATOR AAB
+on:
+  workflow_dispatch:
+  push:
+    branches: [foundation/light-ui]
+    paths:
+      - "game/**"
+      - "package.json"
+      - "capacitor.config.json"
+      - ".github/workflows/android-release-aab.yml"
+permissions:
+  contents: read
+jobs:
+  release-bundle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout approved preview branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Android 16 SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;36.0.0'
+      - name: Run game tests
+        run: npm run test:game
+      - name: Install Capacitor
+        run: npm install
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Set Android API and release version
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os, re
+          variables = Path("android/variables.gradle")
+          text = variables.read_text()
+          for key in ("compileSdkVersion", "targetSdkVersion"):
+              text, count = re.subn(rf"({key}\\s*=\\s*)\\d+", rf"\\g<1>36", text)
+              if count != 1:
+                  raise SystemExit(f"Cannot set {key} to API 36")
+          variables.write_text(text)
+          gradle = Path("android/app/build.gradle")
+          text = gradle.read_text()
+          text, count = re.subn(r"(versionCode\\s+)\\d+", rf"\\g<1>{os.environ['BUILD_NUMBER']}", text, count=1)
+          if count != 1:
+              raise SystemExit("Cannot set Android versionCode")
+          gradle.write_text(text)
+          PY
+      - name: Check protected signing secrets
+        id: signing
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Signed AAB skipped. Add the four ANDROID_* signing secrets listed in PLAY_STORE_RELEASE_CHECKLIST.md."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Configure release signing
+        if: steps.signing.outputs.ready == 'true'
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          echo "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/xaker-upload.jks"
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          s = re.sub(r"(android\\s*\\{)", r"""\\1
+              signingConfigs {
+                  release {
+                      storeFile file(System.getenv('ANDROID_KEYSTORE_PATH'))
+                      storePassword System.getenv('ANDROID_KEYSTORE_PASSWORD')
+                      keyAlias System.getenv('ANDROID_KEY_ALIAS')
+                      keyPassword System.getenv('ANDROID_KEY_PASSWORD')
+                  }
+              }
+          """, s, count=1)
+          s, count = re.subn(r"(buildTypes\\s*\\{\\s*release\\s*\\{)", r"\\1\\n            signingConfig signingConfigs.release", s, count=1)
+          if count != 1:
+              raise SystemExit("Cannot attach release signing configuration")
+          p.write_text(s)
+          PY
+      - name: Build signed Play Store AAB
+        if: steps.signing.outputs.ready == 'true'
+        working-directory: android
+        env:
+          ANDROID_KEYSTORE_PATH: ${{ runner.temp }}/xaker-upload.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew bundleRelease
+      - name: Upload signed AAB artifact
+        if: steps.signing.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: XAKER-SIMULATOR-PLAY-AAB
+          path: android/app/build/outputs/bundle/release/app-release.aab
+          retention-days: 30
