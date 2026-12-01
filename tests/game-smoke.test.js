@@ -63,3 +63,12 @@ test('city screen includes a responsive clickable district map',()=>{const g=rea
 test('X-Net map, clothing wardrobe and bot hardware gate are wired',()=>{const g=read('game/game.js'),c=read('game/data/catalog.js'),css=read('game/style.css');assert.ok(g.includes('xnet-map-wrap')&&g.includes('attack_select_'));assert.ok(g.includes('clothes_wear_')&&g.includes('clothes_basic'));assert.ok(c.includes("['clothing','Одежда']"));assert.ok(g.includes("state.pcApp==='bots'&&Number(state.pcPower||0)<3000"));assert.ok(css.includes('.xnet-map-wrap'));});
 
 test('all shop category icons exist in the SVG sprite',()=>{const svg=read('game/assets/icons.svg'),ids=new Set([...svg.matchAll(/<symbol[^>]+id="([^"]+)"/g)].map(x=>x[1]));const context={window:{}};vm.runInNewContext(read('game/data/catalog.js'),context);for(const icon of Object.values(context.window.XakerCatalog.shopCategoryIcons))assert.ok(ids.has(icon),'missing shop icon '+icon);});
+
+test('preview Android workflow builds APK from foundation branch without publishing a release',()=>{
+ const y=read('.github/workflows/android-preview.yml');
+ assert.ok(y.includes('branches: [foundation/light-ui]'));
+ assert.ok(y.includes('npx cap add android'));
+ assert.ok(y.includes('./gradlew assembleDebug'));
+ assert.ok(y.includes('actions/upload-artifact@v4'));
+ assert.ok(!y.includes('action-gh-release'));
+});
