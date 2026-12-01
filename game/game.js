@@ -175,7 +175,7 @@ const part=pcCatalog.find(x=>x.id===id);
 const price=part?part.price:(extras[id]!==undefined?extras[id]:basic[id]);
 if(price===undefined)return;
 if(!pay(price))return;
-if(part){state.pcParts=state.pcParts||{};state.pcParts[id]=(state.pcParts[id]||0)+1;state.pcInventory=state.pcInventory||[];state.pcInventory.push({id:part.id,name:part.name,day:state.day});if(['gpu_basic','gpu_mid','gpu_pro','gpu_ultimate','cpu_basic','cpu_mid','cpu_pro','cpu_ultimate','ram_8','ram_16','ram_32','ram_64','ssd_500','ssd_1','ssd_2'].includes(id)){state.pc++;state.pcPower=Math.min(1000000000,(state.pcPower||1000)+Math.max(100,part.price*0.1));}log('Куплена комплектующая: '+part.name+'.');}
+if(part){state.pcParts=state.pcParts||{};state.pcParts[id]=(state.pcParts[id]||0)+1;state.pcInventory=state.pcInventory||[];state.pcInventory.push({id:part.id,name:part.name,day:state.day});log('Куплена комплектующая: '+part.name+'.');}
 else {const funMood={movie:15,gamepass:20,bowling:25,vr:30,concert:35,arcade:15,stream:10};if(funMood[id])state.mood=clamp(state.mood+funMood[id]);if(id==='food'||['meal_pasta','meal_pizza','meal_burger','meal_salad','snack','fruit'].includes(id))state.food++;if(id==='water'||['water_big','meal_energy','coffee','juice'].includes(id))state.water++;if(id==='pc'){state.pc++;state.skill++;}if(id==='home_item'){state.home=1;state.location='Комфортная квартира'}if(id==='own_item'){state.home=2;state.location='Собственная квартира'}if(id==='car_item')state.car=1;log('Покупка: '+id+'.');}
 time(0);afterAction();
 }
