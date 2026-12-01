@@ -4,7 +4,8 @@
   "private": true,
   "description": "Android wrapper for XAKER SIMULATOR",
   "scripts": {
-    "android:sync": "cap sync android"
+    "android:sync": "cap sync android",
+    "test:game": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
