@@ -64,3 +64,18 @@
 .xos-window-content .pc-result,.xos-window-content .pc-file-list,.xos-window-content .terminal-output{font-size:12px}
 @media(min-width:700px){.xos-desktop-icons{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.xos-wallpaper{min-height:480px;padding:24px}.xos-desktop-icon{min-height:100px}}
 @media(max-width:390px){.xos-desktop{padding:7px}.xos-wallpaper{min-height:400px;padding:12px}.xos-desktop-icons{gap:7px 3px}.xos-desktop-icon{min-height:83px}.xos-desktop-icon>span{width:38px;height:38px}.xos-window{margin:7px}.xos-window-content{padding:9px}.xos-clock{font-size:8px}}
+
+/* XAKER OS 0.5 — photographic desktop and compact mobile shortcuts */
+.xos-wallpaper{background-image:linear-gradient(115deg,rgba(225,237,248,.82),rgba(228,239,248,.56) 52%,rgba(245,248,251,.38)),url("https://images.unsplash.com/photo-1750047158713-5a53fbed78a0?auto=format&fit=crop&fm=jpg&q=80&w=1600");background-position:center;background-size:cover}
+.xos-wallpaper:before,.xos-wallpaper:after{display:none}
+.xos-wallpaper-copy{padding:10px 12px 14px;border-radius:10px;background:rgba(248,251,255,.46);backdrop-filter:blur(8px)}
+.xos-desktop-icons{grid-template-columns:repeat(3,minmax(0,76px));grid-auto-rows:88px;justify-content:start;gap:8px 10px}
+.xos-desktop-icon{min-height:0;justify-content:flex-start;gap:5px;padding:7px 3px;border:1px solid transparent;border-radius:8px;background:rgba(255,255,255,.13);color:#233f5b;text-shadow:0 1px 2px rgba(255,255,255,.65)}
+.xos-desktop-icon>span{width:42px;height:42px;border:1px solid rgba(255,255,255,.82);border-radius:11px;background:rgba(255,255,255,.88);box-shadow:0 3px 9px rgba(30,52,75,.14)}
+.xos-desktop-icon b{font-size:10px;line-height:1.15;overflow-wrap:normal;word-break:normal;white-space:normal;max-width:76px}
+.xos-desktop-icon:active,.xos-desktop-icon:focus-visible{background:rgba(255,255,255,.62);border-color:rgba(75,112,148,.55)}
+.xos-desktop-hint{right:12px;bottom:10px;padding:4px 7px;border-radius:6px;background:rgba(248,251,255,.55);backdrop-filter:blur(6px)}
+.xos-taskbar{position:relative;background:rgba(248,251,254,.96);backdrop-filter:blur(12px)}
+.xos-start{background:#edf4fa}
+@media(min-width:700px){.xos-desktop-icons{grid-template-columns:repeat(5,minmax(0,84px));grid-auto-rows:96px}.xos-wallpaper{min-height:520px}.xos-desktop-icon b{font-size:11px}}
+@media(max-width:390px){.xos-wallpaper{min-height:430px}.xos-desktop-icons{grid-template-columns:repeat(3,minmax(0,70px));grid-auto-rows:82px;gap:6px}.xos-desktop-icon>span{width:38px;height:38px}.xos-desktop-icon b{font-size:9px;max-width:70px}}
