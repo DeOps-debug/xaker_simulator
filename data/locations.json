@@ -1,0 +1,9 @@
+{
+  "locations": [
+    {"id":"room","name":"Съёмная комната","description":"Твоя стартовая точка."},
+    {"id":"apartment","name":"Комфортная квартира","price":5000},
+    {"id":"own_home","name":"Собственная квартира","price":25000},
+    {"id":"training_lab","name":"Учебная лаборатория"},
+    {"id":"city","name":"Город"}
+  ]
+}
