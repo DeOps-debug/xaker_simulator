@@ -85,3 +85,15 @@ test('Android preview targets API 36 required for new Google Play apps in 2026',
  assert.ok(y.includes('re.subn(pattern'));
  assert.ok(y.includes('API 36'));
 });
+
+
+test('Play Store AAB pipeline is isolated, signed, and never auto-publishes',()=>{
+ const y=read('.github/workflows/android-release-aab.yml');
+ assert.ok(y.includes('branches: [foundation/light-ui]'));
+ assert.ok(y.includes('platforms;android-36 build-tools;36.0.0'));
+ assert.ok(y.includes('ANDROID_KEYSTORE_BASE64'));
+ assert.ok(y.includes('ANDROID_KEYSTORE_PASSWORD'));
+ assert.ok(y.includes('./gradlew bundleRelease'));
+ assert.ok(y.includes('actions/upload-artifact@v4'));
+ assert.ok(!y.includes('action-gh-release'));
+});
