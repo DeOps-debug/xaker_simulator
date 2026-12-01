@@ -45,3 +45,5 @@ https://xaker-simulator.vercel.app
 - Экспорт и восстановление локального сохранения JSON для переноса между устройствами.
 
 Все районы, компании, персонажи, узлы X-Net, сделки и киберзадания вымышлены. Игра не выполняет реальные сетевые атаки.
+
+- `systems/hardware.js` enforces basic CPU socket, RAM generation and power-supply compatibility. Installed PC parts can be replaced from inventory.
