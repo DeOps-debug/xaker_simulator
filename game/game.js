@@ -2,7 +2,7 @@
 'use strict';
 const SAVE_KEY='xaker_simulator_mvp01';
 const $=id=>document.getElementById(id);
-const defaults={name:'Новичок',day:1,hour:8,money:1500,hp:100,energy:85,hunger:85,thirst:85,mood:75,level:1,xp:0,location:'Съёмная комната',food:2,water:2,pc:1,home:0,car:0,skill:0,rep:0,stocks:0,portfolio:{tech:0,energy:0,cyber:0,auto:0,med:0},bots:0,shopCategory:'food',pcDesktopOpen:false,pcApp:'desktop',pcFiles:['readme.txt','career.log','network_notes.txt'],terminalHistory:['XAKER OS [Version 0.1]','Введите help для списка игровых команд.'],logs:['Система запущена. Добро пожаловать в город.','Твой путь начинается с небольшой комнаты и старого компьютера.'],settings:{sound:true,confirm:true,fast:false,vibrate:false}};
+const defaults={name:'Новичок',day:1,hour:8,money:1500,hp:100,energy:85,hunger:85,thirst:85,mood:75,level:1,xp:0,location:'Съёмная комната',food:2,water:2,pc:1,pcParts:{},pcInventory:[],home:0,car:0,skill:0,rep:0,stocks:0,portfolio:{tech:0,energy:0,cyber:0,auto:0,med:0},bots:0,shopCategory:'food',pcDesktopOpen:false,pcApp:'desktop',pcFiles:['readme.txt','career.log','network_notes.txt'],terminalHistory:['XAKER OS [Version 0.1]','Введите help для списка игровых команд.'],logs:['Система запущена. Добро пожаловать в город.','Твой путь начинается с небольшой комнаты и старого компьютера.'],settings:{sound:true,confirm:true,fast:false,vibrate:false}};
 let state=load();let currentTab='work';
 function clone(x){return JSON.parse(JSON.stringify(x))}
 function load(){try{const x=JSON.parse(localStorage.getItem(SAVE_KEY));return x?{...clone(defaults),...x,settings:{...defaults.settings,...x.settings}}:clone(defaults)}catch(e){return clone(defaults)}}
@@ -46,8 +46,89 @@ return '<div class="pc-status"><span>XAKER OS v0.1</span><span>PC LVL '+state.pc
 function escapeHtml(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function browserResult(q){const v=String(q).toLowerCase();if(v.includes('jobs'))return 'X-Net / Работа: доставка, техподдержка, фриланс. Вакансии зависят от уровня.';if(v.includes('academy'))return 'X-Net / Академия: основы ПК, компьютерные сети и цифровая безопасность.';if(v.includes('help'))return 'X-Net / Справка: приложения рабочего стола и команды терминала help.';return 'Найдено 3 учебных результата: основы ПК, цифровая гигиена, учебная лаборатория.'}
 function learnView(){return '<div class="log-entry">Учись, чтобы открывать более сложные игровые заказы. Навык: '+state.skill+'.</div>'+card('Основы компьютеров','Изучи устройство ПК и операционные системы.','− ₽100 · +30 XP · +1 навык · 2 часа','learn_pc','ИЗУЧАТЬ')+card('Сети и протоколы','Пройди безопасный интерактивный урок о сетях.','− ₽200 · +45 XP · +1 навык · 3 часа','learn_net','ИЗУЧАТЬ')+card('Кибербезопасность','Изучи защиту, пароли и анализ событий в учебной лаборатории.','− ₽350 · +60 XP · +2 навыка · 3 часа','learn_security','ИЗУЧАТЬ')}
-function shopView(){const cats=[['food','Еда и вода'],['pc','Компьютеры'],['home','Недвижимость'],['transport','Транспорт']];const goods={food:[['food','Продукты питания','Восстанавливают сытость',120],['water','Бутылка воды','Восстанавливает жажду',50]],pc:[['pc','Комплектующие ПК','Улучшение компьютера',1500]],home:[['home_item','Комфортное жильё','Переезд в квартиру',5000],['own_item','Собственная квартира','Покупка жилья',25000]],transport:[['car_item','Подержанный автомобиль','Личный транспорт',12000]]};return '<div class="log-entry">Выбери категорию магазина.</div><div class="shop-cats">'+cats.map(([id,n])=>'<button class="action-btn" data-shop-cat="'+id+'">'+(state.shopCategory===id?'▸ ':'')+n+'</button>').join('')+'</div>'+goods[state.shopCategory||'food'].map(([id,n,d,p])=>'<div class="action-card"><h3>'+n+'</h3><p>'+d+'</p><div class="action-meta">₽'+p.toLocaleString('ru-RU')+'</div><button class="action-btn" data-buy="'+id+'">КУПИТЬ</button></div>').join('')}
-function buy(id){const costs={food:120,water:50,pc:1500,home_item:5000,own_item:25000,car_item:12000};if(!pay(costs[id]))return;if(id==='food')state.food++;if(id==='water')state.water++;if(id==='pc'){state.pc++;state.skill++;}if(id==='home_item')state.home=1;if(id==='own_item')state.home=2;if(id==='car_item')state.car=1;log('Покупка: '+({food:'продукты',water:'вода',pc:'комплектующие ПК'}[id])+'.');time(0);afterAction()}
+
+const pcCatalog=[
+{id:'gpu_basic',cat:'gpu',name:'Видеокарта GeForce GTX 1050',desc:'Начальный графический адаптер · 2 ГБ',price:6500,icon:'gpu'},
+{id:'gpu_mid',cat:'gpu',name:'Видеокарта Radeon RX 6600',desc:'Игровая видеокарта · 8 ГБ',price:18500,icon:'gpu'},
+{id:'gpu_pro',cat:'gpu',name:'Видеокарта GeForce RTX 4070',desc:'Мощная видеокарта · 12 ГБ',price:62000,icon:'gpu'},
+{id:'gpu_ultimate',cat:'gpu',name:'Видеокарта RTX 5090',desc:'Флагманская видеокарта · 32 ГБ',price:220000,icon:'gpu'},
+{id:'cpu_basic',cat:'cpu',name:'Процессор Intel Core i3',desc:'4 ядра · базовая производительность',price:5200,icon:'cpu'},
+{id:'cpu_mid',cat:'cpu',name:'Процессор AMD Ryzen 5',desc:'6 ядер · универсальный процессор',price:14500,icon:'cpu'},
+{id:'cpu_pro',cat:'cpu',name:'Процессор Intel Core i7',desc:'20 потоков · высокая производительность',price:38500,icon:'cpu'},
+{id:'cpu_ultimate',cat:'cpu',name:'Процессор AMD Ryzen 9',desc:'16 ядер · флагманская серия',price:69000,icon:'cpu'},
+{id:'mb_basic',cat:'motherboard',name:'Материнская плата A520',desc:'Базовая плата AM4',price:4200,icon:'board'},
+{id:'mb_mid',cat:'motherboard',name:'Материнская плата B550',desc:'AM4 · PCIe · M.2',price:9500,icon:'board'},
+{id:'mb_pro',cat:'motherboard',name:'Материнская плата Z790',desc:'Intel · расширенные возможности',price:23500,icon:'board'},
+{id:'ram_8',cat:'ram',name:'Оперативная память DDR4 8 ГБ',desc:'Один модуль памяти',price:1800,icon:'ram'},
+{id:'ram_16',cat:'ram',name:'Оперативная память DDR4 16 ГБ',desc:'Комплект для повседневных задач',price:3600,icon:'ram'},
+{id:'ram_32',cat:'ram',name:'Оперативная память DDR5 32 ГБ',desc:'Высокая скорость · комплект',price:8900,icon:'ram'},
+{id:'ram_64',cat:'ram',name:'Оперативная память DDR5 64 ГБ',desc:'Для тяжёлых задач и рабочих станций',price:17500,icon:'ram'},
+{id:'hdd_1',cat:'storage',name:'Жёсткий диск HDD 1 ТБ',desc:'Большой объём для хранения файлов',price:3900,icon:'hdd'},
+{id:'hdd_4',cat:'storage',name:'Жёсткий диск HDD 4 ТБ',desc:'Архив и резервные копии',price:9200,icon:'hdd'},
+{id:'ssd_500',cat:'storage',name:'SSD SATA 500 ГБ',desc:'Быстрый системный накопитель',price:3200,icon:'ssd'},
+{id:'ssd_1',cat:'storage',name:'SSD NVMe 1 ТБ',desc:'Высокая скорость чтения и записи',price:6900,icon:'ssd'},
+{id:'ssd_2',cat:'storage',name:'SSD NVMe 2 ТБ',desc:'Быстрый накопитель большого объёма',price:13900,icon:'ssd'},
+{id:'psu_500',cat:'power',name:'Блок питания 500 Вт',desc:'Для базовой конфигурации',price:2800,icon:'psu'},
+{id:'psu_750',cat:'power',name:'Блок питания 750 Вт 80+ Gold',desc:'Для мощной игровой сборки',price:8900,icon:'psu'},
+{id:'psu_1000',cat:'power',name:'Блок питания 1000 Вт',desc:'Запас мощности для топовых систем',price:15900,icon:'psu'},
+{id:'cool_air',cat:'cooling',name:'Башенный кулер CPU',desc:'Воздушное охлаждение процессора',price:2400,icon:'fan'},
+{id:'cool_water',cat:'cooling',name:'Жидкостное охлаждение 240 мм',desc:'СЖО с двумя вентиляторами',price:7800,icon:'cooler'},
+{id:'fan_case',cat:'cooling',name:'Корпусный вентилятор RGB',desc:'Дополнительный обдув корпуса',price:750,icon:'fan'},
+{id:'case_basic',cat:'case',name:'Корпус Mini Tower',desc:'Компактный корпус',price:2900,icon:'case'},
+{id:'case_mid',cat:'case',name:'Корпус Mid Tower с окном',desc:'Игровой корпус с подсветкой',price:6500,icon:'case'},
+{id:'case_full',cat:'case',name:'Корпус Full Tower',desc:'Большой корпус для мощной системы',price:12800,icon:'case'},
+{id:'monitor_24',cat:'peripherals',name:'Монитор 24 дюйма 75 Гц',desc:'Базовый Full HD монитор',price:8500,icon:'monitor'},
+{id:'monitor_27',cat:'peripherals',name:'Монитор 27 дюймов 165 Гц',desc:'Игровой монитор',price:21900,icon:'monitor'},
+{id:'keyboard',cat:'peripherals',name:'Механическая клавиатура',desc:'Игровая клавиатура с подсветкой',price:3900,icon:'keyboard'},
+{id:'mouse',cat:'peripherals',name:'Игровая мышь',desc:'Оптический сенсор и боковые кнопки',price:1900,icon:'mouse'},
+{id:'headset',cat:'peripherals',name:'Игровая гарнитура',desc:'Наушники с микрофоном',price:3200,icon:'headset'},
+{id:'sound',cat:'network',name:'Звуковая карта 7.1',desc:'Отдельная игровая аудиокарта',price:4600,icon:'sound'},
+{id:'wifi',cat:'network',name:'Wi-Fi 6 адаптер',desc:'Беспроводное подключение',price:2100,icon:'wifi'},
+{id:'lan',cat:'network',name:'Сетевая карта 2.5 Гбит/с',desc:'Высокоскоростной Ethernet',price:2800,icon:'network'}
+];
+const shopCategories=[['food','Еда и вода'],['gpu','Видеокарты'],['cpu','Процессоры'],['motherboard','Материнские платы'],['ram','Оперативная память'],['storage','HDD и SSD'],['power','Блоки питания'],['cooling','Охлаждение'],['case','Корпуса'],['peripherals','Мониторы и периферия'],['network','Сеть и звук'],['home','Недвижимость'],['transport','Транспорт']];
+function partIcon(type){
+const shapes={
+gpu:'<rect x="13" y="18" width="48" height="27" rx="4"/><circle cx="28" cy="31" r="8"/><circle cx="48" cy="31" r="8"/><path d="M61 25h8v13h-8M20 45v7m34-7v7M8 25h5m-5 9h5"/>',
+cpu:'<rect x="20" y="17" width="34" height="34" rx="4"/><rect x="27" y="24" width="20" height="20" rx="2"/><path d="M27 8v9m10-9v9m10-9v9M27 51v9m10-9v9m10-9v9M11 24h9m-9 10h9m-9 10h9m34-20h9m-9 10h9m-9 10h9"/>',
+board:'<rect x="13" y="10" width="54" height="48" rx="4"/><rect x="22" y="18" width="20" height="20" rx="2"/><rect x="47" y="18" width="12" height="8"/><path d="M47 33h12m-12 6h12M22 44h37M28 38v6"/>',
+ram:'<rect x="12" y="25" width="56" height="18" rx="3"/><path d="M20 25v-6h8v6m4 0v-6h8v6m4 0v-6h8v6m4 0v-6h8v6M20 43v8m8-8v8m8-8v8m8-8v8m8-8v8m8-8v8"/>',
+hdd:'<rect x="12" y="13" width="56" height="42" rx="5"/><circle cx="40" cy="34" r="14"/><circle cx="40" cy="34" r="4"/><path d="M40 20l12 14-9 3"/>',
+ssd:'<rect x="12" y="19" width="56" height="30" rx="5"/><path d="M20 27h14m-14 8h8m26-8h6m-6 8h6M22 49v5m36-5v5"/>',
+psu:'<rect x="12" y="13" width="56" height="42" rx="5"/><circle cx="37" cy="34" r="13"/><path d="M37 21v26m-13-13h26m-22-9 18 18m0-18L28 43"/>',
+fan:'<circle cx="40" cy="34" r="21"/><circle cx="40" cy="34" r="4"/><path d="M40 30c-4-17 8-17 10-10 2 6-4 10-10 14m4 0c17-4 17 8 10 10-6 2-10-4-14-10m-4 4c4 17-8 17-10 10-2-6 4-10 10-14m-4-4c-17 4-17-8-10-10 6-2 10 4 14 10"/>',
+cooler:'<rect x="15" y="12" width="50" height="44" rx="5"/><circle cx="29" cy="34" r="10"/><circle cx="51" cy="34" r="10"/><path d="M29 24v20m-10-10h20m12-10v20m-10-10h20"/>',
+case:'<rect x="23" y="8" width="34" height="54" rx="4"/><rect x="29" y="15" width="22" height="30" rx="2"/><circle cx="40" cy="52" r="3"/>',
+monitor:'<rect x="10" y="10" width="60" height="38" rx="4"/><path d="M40 48v10m-13 4h26"/>',
+keyboard:'<rect x="8" y="20" width="64" height="30" rx="4"/><path d="M17 28h5m5 0h5m5 0h5m5 0h5m5 0h5M17 36h5m5 0h5m5 0h5m5 0h5m5 0h5M25 43h30"/>',
+mouse:'<path d="M40 9c-12 0-19 9-19 21v12c0 12 7 19 19 19s19-7 19-19V30C59 18 52 9 40 9z"/><path d="M40 10v19m-19 0h38"/>',
+headset:'<path d="M13 38v-7a27 27 0 0 1 54 0v7M13 36h12v20H18a5 5 0 0 1-5-5zm54 0H55v20h7a5 5 0 0 0 5-5z"/>',
+sound:'<path d="M14 28h12l16-13v38L26 40H14z"/><path d="M50 25q14 9 0 18m5-25q23 16 0 32"/>',
+wifi:'<path d="M10 26q30-26 60 0M19 36q21-18 42 0M29 46q11-10 22 0"/><circle cx="40" cy="57" r="3"/>',
+network:'<rect x="29" y="8" width="22" height="15" rx="2"/><rect x="8" y="49" width="22" height="15" rx="2"/><rect x="50" y="49" width="22" height="15" rx="2"/><path d="M40 23v12M19 49V35h42v14"/>'
+};
+return '<svg class="part-icon" viewBox="0 0 80 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+(shapes[type]||shapes.cpu)+'</g></svg>';
+}
+function shopView(){
+const cat=state.shopCategory||'food';
+const cats=shopCategories.map(([id,n])=>'<button class="shop-cat '+(cat===id?'active':'')+'" data-shop-cat="'+id+'">'+(cat===id?'▸ ':'')+n+'</button>').join('');
+let products='';
+if(cat==='food')products=[['food','Продукты питания','Восстанавливают сытость',120,'food'],['water','Бутылка воды','Восстанавливает жажду',50,'water']].map(([id,n,d,p])=>'<div class="action-card"><div class="shop-product"><span class="shop-product-icon">🍱</span><div><h3>'+n+'</h3><p>'+d+'</p><div class="action-meta">₽'+p.toLocaleString('ru-RU')+'</div></div></div><button class="action-btn" data-buy="'+id+'">КУПИТЬ</button></div>').join('');
+else if(cat==='home')products=[['home_item','Комфортное жильё','Переезд в квартиру',5000],['own_item','Собственная квартира','Покупка жилья',25000]].map(([id,n,d,p])=>'<div class="action-card"><h3>'+n+'</h3><p>'+d+'</p><div class="action-meta">₽'+p.toLocaleString('ru-RU')+'</div><button class="action-btn" data-buy="'+id+'">КУПИТЬ</button></div>').join('');
+else if(cat==='transport')products=[['car_item','Подержанный автомобиль','Личный транспорт',12000]].map(([id,n,d,p])=>'<div class="action-card"><h3>'+n+'</h3><p>'+d+'</p><div class="action-meta">₽'+p.toLocaleString('ru-RU')+'</div><button class="action-btn" data-buy="'+id+'">КУПИТЬ</button></div>').join('');
+else products=pcCatalog.filter(x=>x.cat===cat).map(x=>{const owned=(state.pcParts&&state.pcParts[x.id])||0;return '<div class="action-card pc-part-card"><div class="shop-product"><span class="shop-product-icon">'+partIcon(x.icon)+'</span><div class="shop-product-info"><h3>'+x.name+'</h3><p>'+x.desc+'</p><div class="action-meta">₽'+x.price.toLocaleString('ru-RU')+' · В инвентаре: '+owned+'</div></div></div><button class="action-btn" data-buy="'+x.id+'">КУПИТЬ КОМПЛЕКТУЮЩУЮ</button></div>'}).join('');
+return '<div class="shop-head"><div class="log-entry">МАГАЗИН X-TECH // Комплектующие, периферия и товары для персонажа. Купленные детали сохраняются в инвентаре.</div><div class="shop-cats">'+cats+'</div></div><div class="shop-products">'+(products||'<div class="log-entry">В этой категории пока нет товаров.</div>')+'</div>';
+}
+function buy(id){
+const basic={food:120,water:50,pc:1500,home_item:5000,own_item:25000,car_item:12000};
+const part=pcCatalog.find(x=>x.id===id);
+const price=part?part.price:basic[id];
+if(price===undefined)return;
+if(!pay(price))return;
+if(part){state.pcParts=state.pcParts||{};state.pcParts[id]=(state.pcParts[id]||0)+1;state.pcInventory=state.pcInventory||[];state.pcInventory.push({id:part.id,name:part.name,day:state.day});if(['gpu_basic','gpu_mid','gpu_pro','gpu_ultimate','cpu_basic','cpu_mid','cpu_pro','cpu_ultimate','ram_8','ram_16','ram_32','ram_64','ssd_500','ssd_1','ssd_2'].includes(id)){state.pc++;}log('Куплена комплектующая: '+part.name+'.');}
+else {if(id==='food')state.food++;if(id==='water')state.water++;if(id==='pc'){state.pc++;state.skill++;}if(id==='home_item'){state.home=1;state.location='Комфортная квартира'}if(id==='own_item'){state.home=2;state.location='Собственная квартира'}if(id==='car_item')state.car=1;log('Покупка: '+id+'.');}
+time(0);afterAction();
+}
 function act(a){let cost=0,hrs=0,xp=0,msg='';switch(a){
 case'job_delivery':cost=0;hrs=2;xp=18;reward(350,xp);msg='Доставка завершена. Получено ₽350.';break;
 case'job_support':hrs=3;xp=25;reward(500,xp);msg='Клиент доволен. Получено ₽500.';break;
