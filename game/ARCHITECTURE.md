@@ -23,3 +23,15 @@ This stage keeps the existing game controller and save format working while intr
 - Bots and server infrastructure
 - Stock market and business
 - City, NPCs and missions
+
+
+## World systems
+- `systems/world.js` — districts, NPCs, company contracts and server product data.
+- `data/catalog.js` — PC hardware, laptops, software, office products and shop categories.
+- City, bank, business, achievement and server-management views are integrated into the existing game controller to preserve the legacy save format.
+- Save export/import is a portable local backup. It is not a live cloud sync service.
+- The PWA service worker precaches all runtime modules and uses a versioned cache key.
+- Production and `main` remain isolated from this preview branch.
+
+## Verification
+Run `npm run test:game` with Node.js 20+. The smoke suite checks JavaScript syntax, catalog/world data, icon references, runtime script order, service-worker precache and the core progression gates.
