@@ -13,7 +13,7 @@
   <div class="scanlines"></div>
   <main class="app">
     <header class="topbar">
-      <div class="brand"><span class="brand-mark">⌘</span><div><b>XAKER<span>_SIMULATOR</span></b><small>MVP_04 // X-NET WORLD</small></div></div>
+      <div class="brand"><span class="brand-mark">⌘</span><div><b>XAKER<span>_SIMULATOR</span></b><small>MVP_05 // X-NET WORLD</small></div></div>
       <button class="icon-btn" id="saveBtn" aria-label="Сохранить" title="Сохранить">▣</button>
     </header>
 
@@ -70,11 +70,23 @@
     <section id="authorScreen" class="simple-screen hidden">
       <button class="back-btn" data-back>← НАЗАД</button>
       <h2>ОБ АВТОРЕ</h2>
-      <div class="author-card"><div class="author-avatar">⌘</div><h3>Чалый Сергей Игоревич</h3><p>Это моя первая ИИ игра — текстовый симулятор хакера.</p><span class="muted">XAKER SIMULATOR · MVP_04</span></div>
+      <div class="author-card"><div class="author-avatar">⌘</div><h3>Чалый Сергей Игоревич</h3><p>Это моя первая ИИ игра — текстовый симулятор хакера.</p><span class="muted">XAKER SIMULATOR · MVP_05</span></div>
     </section>
     <div id="toast" class="toast hidden"></div>
   </main>
   <script src="game.js"></script>
-  <script>if ("serviceWorker" in navigator) window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));</script>
+  <script>
+if ("serviceWorker" in navigator) {
+  let refreshing = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!refreshing) { refreshing = true; window.location.reload(); }
+  });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
+      .then(reg => reg.update())
+      .catch(() => {});
+  });
+}
+</script>
 </body>
 </html>
