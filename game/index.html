@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#07100e">
+  <meta name="description" content="XAKER SIMULATOR — текстовый симулятор хакера">
+  <title>XAKER SIMULATOR — MVP_01</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="scanlines"></div>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">⌘</span><div><b>XAKER<span>_SIMULATOR</span></b><small>MVP_01 // OFFLINE MODE</small></div></div>
+      <button class="icon-btn" id="saveBtn" aria-label="Сохранить" title="Сохранить">▣</button>
+    </header>
+
+    <section id="mainMenu" class="menu-screen">
+      <div class="hero">
+        <div class="glitch" data-text="XAKER">XAKER</div>
+        <div class="hero-sub">ТВОЯ ИСТОРИЯ. ТВОИ ПРАВИЛА.</div>
+        <div class="terminal-line"><span class="dot"></span> СИСТЕМА ГОТОВА К ЗАПУСКУ</div>
+      </div>
+      <div class="menu-buttons">
+        <button class="primary-btn" id="newGameBtn">▶ НОВАЯ ИГРА</button>
+        <button class="menu-btn" id="continueBtn">↻ ПРОДОЛЖИТЬ ИГРУ</button>
+        <button class="menu-btn" id="settingsBtn">⚙ НАСТРОЙКИ</button>
+        <button class="menu-btn" id="authorBtn">ⓘ АВТОР</button>
+      </div>
+      <p class="menu-note">Это моя первая ИИ игра — текстовый симулятор хакера.</p>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="status-head">
+        <div><span class="muted">ПЕРСОНАЖ</span><b id="playerName">Новичок</b><small id="dateText">День 1 · 08:00</small></div>
+        <div class="level">LVL <b id="levelText">1</b><small id="xpText">0 / 100 XP</small></div>
+      </div>
+      <div class="money-row"><span>КРИПТО-КОШЕЛЁК</span><b id="moneyText">₽ 1 500</b></div>
+      <div class="stats-grid" id="statsGrid"></div>
+      <div class="location-card"><div><span class="muted">ТЕКУЩЕЕ МЕСТО</span><b id="locationText">Съёмная комната</b></div><span class="location-icon">⌂</span></div>
+      <div class="content-panel">
+        <div class="panel-title"><span>▸</span><b id="sectionTitle">СИСТЕМНЫЙ ЖУРНАЛ</b></div>
+        <div id="gameContent" class="game-content"></div>
+      </div>
+      <nav class="bottom-nav" id="bottomNav">
+        <button data-tab="work" class="active"><i>▣</i>Работа</button>
+        <button data-tab="dark"><i>◈</i>Тёмная</button>
+        <button data-tab="home"><i>⌂</i>Дом</button>
+        <button data-tab="car"><i>▰</i>Авто</button>
+        <button data-tab="market"><i>⌁</i>Биржа</button>
+        <button data-tab="learn"><i>⌘</i>Учёба</button>
+        <button data-tab="shop"><i>＋</i>Магазин</button>
+      </nav>
+    </section>
+
+    <section id="settingsScreen" class="simple-screen hidden">
+      <button class="back-btn" data-back>← НАЗАД</button>
+      <h2>НАСТРОЙКИ</h2>
+      <div class="setting-row"><span>Звуковые эффекты</span><input type="checkbox" id="soundSetting"></div>
+      <div class="setting-row"><span>Подтверждать траты</span><input type="checkbox" id="confirmSetting" checked></div>
+      <div class="setting-row"><span>Ускоренный текст</span><input type="checkbox" id="fastSetting"></div>
+      <div class="setting-row"><span>Вибрация (если доступна)</span><input type="checkbox" id="vibrateSetting"></div>
+      <button class="menu-btn danger" id="resetBtn">СБРОСИТЬ СОХРАНЕНИЕ</button>
+      <p class="muted">Настройки и прогресс хранятся в памяти браузера на этом устройстве.</p>
+    </section>
+
+    <section id="authorScreen" class="simple-screen hidden">
+      <button class="back-btn" data-back>← НАЗАД</button>
+      <h2>ОБ АВТОРЕ</h2>
+      <div class="author-card"><div class="author-avatar">⌘</div><h3>Чалый Сергей Игоревич</h3><p>Это моя первая ИИ игра — текстовый симулятор хакера.</p><span class="muted">XAKER SIMULATOR · MVP_01</span></div>
+    </section>
+    <div id="toast" class="toast hidden"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
