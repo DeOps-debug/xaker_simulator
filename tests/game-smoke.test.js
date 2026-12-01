@@ -97,3 +97,11 @@ test('Play Store AAB pipeline is isolated, signed, and never auto-publishes',()=
  assert.ok(y.includes('actions/upload-artifact@v4'));
  assert.ok(!y.includes('action-gh-release'));
 });
+
+
+test('privacy policy is present and linked from game settings',()=>{
+ const p=read('privacy-policy.html'),h=read('game/index.html');
+ assert.ok(p.includes('Политика конфиденциальности XAKER SIMULATOR'));
+ assert.ok(p.includes('локально на устройстве'));
+ assert.ok(h.includes('../privacy-policy.html'));
+});
