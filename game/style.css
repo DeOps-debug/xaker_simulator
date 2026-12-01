@@ -49,3 +49,5 @@
 /* MVP_06 — academy, campaign, daily city life */
 .course-track{font:13px 'Share Tech Mono';color:var(--green);padding:11px 4px 4px;border-bottom:1px solid var(--line);letter-spacing:1px;margin:12px 0 2px}
 .action-card .muted{margin-bottom:7px}
+
+.quiz-option{display:block;text-align:left;margin:7px 0;padding:12px;background:#0b2419;border-color:#286747}.quiz-option:active{background:#145333}
