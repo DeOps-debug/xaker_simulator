@@ -36,3 +36,7 @@
 .shop-product-info p{font-size:12px;margin:5px 0}
 .pc-part-card{padding:10px;background:linear-gradient(120deg,#0b1915,#0d2119)}
 @media(min-width:600px){.shop-cats{grid-template-columns:repeat(3,minmax(0,1fr));max-height:250px}}
+
+/* PC assembly flow */
+.pc-build-progress{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:12px;background:#10251c;border:1px solid #286747;border-radius:6px;color:#75ffad;font:11px 'Share Tech Mono'}
+.pc-build-progress span{color:#b4d9c2;text-align:right}
