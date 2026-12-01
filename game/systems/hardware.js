@@ -23,7 +23,7 @@ window.XakerHardware=Object.freeze(()=>{
   if(slot==='ram'){if(!board)return {ok:false,reason:'Сначала установи материнскую плату'};const spec=ram[id(item)];if(!spec||spec.type!==board.ram)return {ok:false,reason:'Тип памяти не поддерживается материнской платой'};}
   if(slot==='gpu'){const supply=psu[id(installed.power)]||0,required=(gpu[id(item)]?.tdp||0)+(cpu[id(installed.cpu)]?.tdp||65)+150;if(supply&&supply<required*1.2)return {ok:false,reason:'Недостаточно мощности блока питания для этой видеокарты'};}
   if(slot==='power'){const required=(gpu[id(installed.gpu)]?.tdp||0)+(cpu[id(installed.cpu)]?.tdp||65)+150;if((psu[id(item)]||0)<required*1.2)return {ok:false,reason:'Блок питания слаб для установленного CPU и GPU'};}
-  if(slot==='motherboard'){const spec=boards[id(item)];if(!spec)return {ok:false,reason:'Неизвестная материнская плата'};const currentCpu=cpu[id(installed.cpu)],currentRam=ram[id(installed.ram)];if(currentCpu&&currentCpu.socket!==spec.socket)return {ok:false,reason:'Материнская плата не подходит к установленному процессору'};if(currentRam&&currentRam.type!==spec.ram)return {ok:false,reason:'Материнская плата не поддерживает установленную память'};}
+  if(slot==='motherboard'){const spec=boards[id(item)];if(!spec)return {ok:false,reason:'Неизвестная материнская плата'};/* Board replacement is allowed as a staged upgrade; CPU and RAM must then be replaced with compatible parts. */}
   return {ok:true,reason:''};
  }
  function calculatePower(installed){
