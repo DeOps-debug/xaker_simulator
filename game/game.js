@@ -65,5 +65,5 @@ $('saveBtn').addEventListener('click',save);
 $('resetBtn').addEventListener('click',()=>{if(confirm('Удалить сохранение и настройки?')){localStorage.removeItem(SAVE_KEY);state=clone(defaults);toast('Сохранение сброшено');show('mainMenu')}});
 $('bottomNav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)render(b.dataset.tab)});
 bindSettings();
-if(localStorage.getItem(SAVE_KEY))$('continueBtn').classList.remove('hidden');
+$('continueBtn').classList.toggle('hidden',!localStorage.getItem(SAVE_KEY));
 })();
