@@ -76,3 +76,12 @@ test('preview Android workflow builds APK from foundation branch without publish
 test('dark-market jobs are work opportunities, not story missions, and require 5000 PC power',()=>{const g=read('game/game.js');const w=g.slice(g.indexOf('function workView()'),g.indexOf('const missions='));const d=g.slice(g.indexOf('function darkView()'),g.indexOf('function homeView()'));assert.ok(w.includes('РАБОТА НА ТЁМНОМ РЫНКЕ'));assert.ok(w.includes('Number(state.pcPower||0)>=5000'));assert.ok(!d.includes('ЗАКАЗЫ ТЁМНОГО РЫНКА'));assert.ok(d.includes('СЮЖЕТНАЯ КАМПАНИЯ'));assert.ok(g.includes("dark:'СЮЖЕТНЫЕ МИССИИ'"));});
 
 test('food and drinks are stored as inventory items and consumed during work time',()=>{const g=read('game/game.js');assert.ok(g.includes('state.foodInventory.push({id,name:foodNames[id]'));assert.ok(g.includes('state.waterInventory.push({id,name:drinkNames[id]'));assert.ok(g.includes('state.foodInventory.shift()'));assert.ok(g.includes('state.waterInventory.shift()'));assert.ok(g.includes('time(hrs);log(msg);afterAction()'));assert.ok(g.includes('МОЙ ИНВЕНТАРЬ'));});
+
+
+test('Android preview targets API 36 required for new Google Play apps in 2026',()=>{
+ const y=read('.github/workflows/android-preview.yml');
+ assert.ok(y.includes('platforms;android-36 build-tools;36.0.0'));
+ assert.ok(y.includes('compileSdkVersion')&&y.includes('targetSdkVersion'));
+ assert.ok(y.includes('\\\\s*=\\\\s*'));
+ assert.ok(y.includes('\\\\g<1>36'));
+});
