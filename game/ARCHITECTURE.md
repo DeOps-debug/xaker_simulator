@@ -46,3 +46,5 @@ Run `npm run test:game` with Node.js 20+. The smoke suite checks JavaScript synt
 - Starter PC uses an Intel LGA1151 + DDR4-compatible board; older saves are migrated without resetting progress.
 - Component installation and replacement are checked against CPU socket, memory generation and PSU headroom.
 - The hardware module is loaded before the controller and precached by the PWA service worker.
+
+- `.github/workflows/android-preview.yml` builds a debug-signed APK artifact from the foundation branch without creating a public release.
