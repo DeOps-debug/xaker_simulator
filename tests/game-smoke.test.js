@@ -103,7 +103,9 @@ test('privacy policy is present and linked from game settings',()=>{
  const p=read('privacy-policy.html'),h=read('game/index.html');
  assert.ok(p.includes('Политика конфиденциальности XAKER SIMULATOR'));
  assert.ok(p.includes('локально на устройстве'));
- assert.ok(h.includes('../privacy-policy.html'));
+ assert.ok(h.includes('./privacy-policy.html'));
+ assert.ok(read('game/privacy-policy.html').includes('Политика конфиденциальности XAKER SIMULATOR'));
+ assert.ok(read('game/sw.js').includes('./privacy-policy.html'));
 });
 
 
