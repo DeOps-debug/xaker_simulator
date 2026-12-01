@@ -105,3 +105,14 @@ test('privacy policy is present and linked from game settings',()=>{
  assert.ok(p.includes('локально на устройстве'));
  assert.ok(h.includes('../privacy-policy.html'));
 });
+
+
+test('bot access and program creation/sale have explicit progression rules',()=>{
+ const g=read('game/game.js');
+ assert.ok(g.includes("state.pcApp==='bots'&&Number(state.pcPower||0)<3000"));
+ assert.ok(g.includes("if(Number(state.pcPower||0)<3000)return toast('Для ботов нужен ПК мощностью от 3 000')"));
+ assert.ok(g.includes("case'pc_program_create':if((state.research||0)<1)return toast('Сначала проведи исследование')"));
+ assert.ok(g.includes("if(a.startsWith('pc_program_sell_'))"));
+ assert.ok(g.includes('state.programsSold=(state.programsSold||0)+1'));
+ assert.ok(g.includes("case'pc_sandbox_run':if(!state.programs||!state.programs.length)return toast('Сначала создай программу')"));
+});
