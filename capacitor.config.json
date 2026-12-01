@@ -1,0 +1,9 @@
+{
+  "appId": "ru.gdevloment.xakersimulator",
+  "appName": "XAKER SIMULATOR",
+  "webDir": "game",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": false
+  }
+}
