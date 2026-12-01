@@ -25,3 +25,42 @@
 .pc-setting-row small{margin-top:4px;color:var(--muted);font-size:11px;line-height:1.4}
 .pc-setting-row .action-btn{flex:0 0 auto;min-width:112px}
 @media(max-width:480px){.pc-setting-row{align-items:flex-start;flex-direction:column}.pc-setting-row .action-btn{width:100%}}
+
+/* XAKER OS 0.4 — immersive virtual desktop */
+.xos-shell{overflow:hidden;border:1px solid #d6e0e9;border-radius:16px;background:#eaf0f6;box-shadow:0 12px 32px rgba(34,55,78,.10)}
+.xos-shell .pc-status{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;border:0;border-bottom:1px solid #d8e2eb;border-radius:0;background:#f8fafc;color:#33465a;font-size:12px}
+.xos-shell .pc-status>span:last-child{text-align:right}
+.xos-desktop{padding:12px;background:linear-gradient(145deg,#dce8f3,#edf3f8 55%,#d7e4f0)}
+.xos-wallpaper{position:relative;min-height:430px;overflow:hidden;padding:18px;border:1px solid rgba(255,255,255,.85);border-radius:13px;background:radial-gradient(ellipse at 82% 18%,rgba(255,255,255,.92),transparent 30%),linear-gradient(135deg,#d8e8f4 0%,#b8cee1 52%,#e9eff5 100%)}
+.xos-wallpaper:before,.xos-wallpaper:after{position:absolute;content:"";pointer-events:none;border:1px solid rgba(255,255,255,.48);border-radius:50%}
+.xos-wallpaper:before{width:310px;height:310px;right:-110px;top:-130px}
+.xos-wallpaper:after{width:210px;height:210px;right:-60px;top:-80px}
+.xos-wallpaper-copy{position:relative;z-index:1;display:flex;flex-direction:column;gap:5px;margin:2px 0 20px;color:#294a69}
+.xos-wallpaper-copy span{font-size:9px;font-weight:750;letter-spacing:.16em}
+.xos-wallpaper-copy b{font-size:25px;letter-spacing:.04em}
+.xos-wallpaper-copy small{font-size:11px;color:#58738d}
+.xos-desktop-icons{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 6px}
+.xos-desktop-icon{display:flex;min-width:0;min-height:91px;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:8px 3px;border:1px solid transparent;border-radius:11px;background:rgba(255,255,255,.32);color:#29445f}
+.xos-desktop-icon:active,.xos-desktop-icon:focus-visible{border-color:#9bb8d1;background:rgba(255,255,255,.78);outline:none}
+.xos-desktop-icon>span{display:grid;width:43px;height:43px;place-items:center;border:1px solid rgba(255,255,255,.9);border-radius:13px;background:rgba(255,255,255,.88);box-shadow:0 3px 10px rgba(49,75,99,.09);color:#426f9a}
+.xos-desktop-icon svg{width:22px;height:22px}
+.xos-desktop-icon b{max-width:100%;overflow-wrap:anywhere;font-size:10px;font-weight:650;text-align:center}
+.xos-desktop-hint{position:absolute;right:15px;bottom:12px;color:#68819a;font-size:9px}
+.xos-window{margin:12px;border:1px solid #d5dfe8;border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(35,55,75,.12);overflow:hidden}
+.xos-window-title{display:flex;min-height:48px;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px 7px 14px;border-bottom:1px solid #e1e7ed;background:#f7f9fb;color:#344b62}
+.xos-window-title>span{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.xos-window-title>span svg{width:17px;height:17px;color:#4d79a2}
+.xos-window-title>div{display:flex;gap:5px}
+.xos-window-title>div button{width:31px;height:29px;border:1px solid #dce4eb;border-radius:7px;background:#fff;color:#5a6f83;font-size:17px}
+.xos-window-content{padding:12px}
+.xos-window-content .pc-window h3{margin-top:0}
+.xos-taskbar{display:flex;min-height:48px;align-items:center;gap:10px;padding:7px 10px;border-top:1px solid #d6e0e9;background:rgba(250,252,254,.96)}
+.xos-start{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid #cbd9e6;border-radius:8px;background:#fff;color:#365b7d;font-size:11px}
+.xos-start svg{width:16px;height:16px}
+.xos-taskbar-app{flex:1;min-width:0;overflow:hidden;color:#526b83;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
+.xos-clock{color:#60778d;font-size:9px;font-weight:700;white-space:nowrap}
+.xos-power-actions{padding:0 10px 10px;background:#f8fafc}
+.xos-power-actions .action-btn{width:100%;min-height:37px;font-size:10px}
+.xos-window-content .pc-result,.xos-window-content .pc-file-list,.xos-window-content .terminal-output{font-size:12px}
+@media(min-width:700px){.xos-desktop-icons{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.xos-wallpaper{min-height:480px;padding:24px}.xos-desktop-icon{min-height:100px}}
+@media(max-width:390px){.xos-desktop{padding:7px}.xos-wallpaper{min-height:400px;padding:12px}.xos-desktop-icons{gap:7px 3px}.xos-desktop-icon{min-height:83px}.xos-desktop-icon>span{width:38px;height:38px}.xos-window{margin:7px}.xos-window-content{padding:9px}.xos-clock{font-size:8px}}
