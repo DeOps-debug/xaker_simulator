@@ -1,12 +1,12 @@
 {
-  "name": "XAKER SIMULATOR MVP_06",
+  "name": "XAKER SIMULATOR",
   "short_name": "XAKER SIM",
-  "description": "Академия, сюжетная кампания и жизнь в X-Net",
+  "description": "Симулятор цифровой жизни, IT-карьеры и компьютерной инфраструктуры",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#07100e",
-  "theme_color": "#07100e"
+  "background_color": "#f4f6f9",
+  "theme_color": "#f4f6f9"
 }

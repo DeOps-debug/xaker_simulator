@@ -1,92 +1,20 @@
 <!doctype html>
-<html lang="ru">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-  <meta name="theme-color" content="#07100e">
-  <meta name="description" content="XAKER SIMULATOR — текстовый симулятор хакера">
-  <title>XAKER SIMULATOR — X-NET WORLD</title>
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <div class="scanlines"></div>
-  <main class="app">
-    <header class="topbar">
-      <div class="brand"><span class="brand-mark">⌘</span><div><b>XAKER<span>_SIMULATOR</span></b><small>MVP_07 // X-NET WORLD</small></div></div>
-      <button class="icon-btn" id="saveBtn" aria-label="Сохранить" title="Сохранить">▣</button>
-    </header>
-
-    <section id="mainMenu" class="menu-screen">
-      <div class="hero">
-        <div class="glitch" data-text="XAKER">XAKER</div>
-        <div class="hero-sub">ТВОЯ ИСТОРИЯ. ТВОИ ПРАВИЛА.</div>
-        <div class="terminal-line"><span class="dot"></span> СИСТЕМА ГОТОВА К ЗАПУСКУ</div>
-      </div>
-      <div class="menu-buttons">
-        <button class="primary-btn" id="newGameBtn">▶ НОВАЯ ИГРА</button>
-        <button class="menu-btn" id="continueBtn">↻ ПРОДОЛЖИТЬ ИГРУ</button>
-        <button class="menu-btn" id="settingsBtn">⚙ НАСТРОЙКИ</button>
-        <button class="menu-btn" id="authorBtn">ⓘ АВТОР</button>
-      </div>
-      <p class="menu-note">Это моя первая ИИ игра — текстовый симулятор хакера.</p>
-    </section>
-
-    <section id="gameScreen" class="hidden">
-      <div class="status-head">
-        <div><span class="muted">ПЕРСОНАЖ</span><b id="playerName">Новичок</b><small id="dateText">День 1 · 08:00</small></div>
-        <div class="level">LVL <b id="levelText">1</b><small id="xpText">0 / 100 XP</small></div>
-      </div>
-      <div class="money-row"><span>ИГРОВЫЕ ДЕНЬГИ</span><b id="moneyText">₽ 1 500</b></div><div class="money-row premium-row"><span>ДОНАТНЫЕ КРИСТАЛЛЫ</span><b id="premiumText">💎 0</b></div>
-      <div class="stats-grid" id="statsGrid"></div>
-      <div class="location-card"><div><span class="muted">ТЕКУЩЕЕ МЕСТО</span><b id="locationText">Съёмная комната</b></div><span class="location-icon">⌂</span></div>
-      <div class="content-panel">
-        <div class="panel-title"><span>▸</span><b id="sectionTitle">СИСТЕМНЫЙ ЖУРНАЛ</b></div>
-        <div id="gameContent" class="game-content"></div>
-      </div>
-      <nav class="bottom-nav" id="bottomNav">
-        <button data-tab="work" class="active"><i>▣</i>Работа</button>
-        <button data-tab="dark"><i>◈</i>Тёмная</button>
-        <button data-tab="home"><i>⌂</i>Дом</button>
-        <button data-tab="car"><i>▰</i>Авто</button>
-        <button data-tab="market"><i>⌁</i>Биржа</button>
-        <button data-tab="learn"><i>⌘</i>Учёба</button>
-        <button data-tab="shop"><i>＋</i>Магазин</button>
-        <button data-tab="pc"><i>⌘</i>Мой ПК</button>
-      </nav>
-    </section>
-
-    <section id="settingsScreen" class="simple-screen hidden">
-      <button class="back-btn" data-back>← НАЗАД</button>
-      <h2>НАСТРОЙКИ</h2>
-      <div class="setting-row"><span>Звуковые эффекты</span><input type="checkbox" id="soundSetting"></div>
-      <div class="setting-row"><span>Подтверждать траты</span><input type="checkbox" id="confirmSetting" checked></div>
-      <div class="setting-row"><span>Ускоренный текст</span><input type="checkbox" id="fastSetting"></div>
-      <div class="setting-row"><span>Вибрация (если доступна)</span><input type="checkbox" id="vibrateSetting"></div>
-      <button class="menu-btn danger" id="resetBtn">СБРОСИТЬ СОХРАНЕНИЕ</button>
-      <p class="muted">Настройки и прогресс хранятся в памяти браузера на этом устройстве.</p>
-    </section>
-
-    <section id="authorScreen" class="simple-screen hidden">
-      <button class="back-btn" data-back>← НАЗАД</button>
-      <h2>ОБ АВТОРЕ</h2>
-      <div class="author-card"><div class="author-avatar">⌘</div><h3>Чалый Сергей Игоревич</h3><p>Это моя первая ИИ игра — текстовый симулятор хакера.</p><span class="muted">XAKER SIMULATOR · MVP_07</span></div>
-    </section>
-    <div id="toast" class="toast hidden"></div>
-  </main>
-  <script src="game.js"></script>
-  <script>
-if ("serviceWorker" in navigator) {
-  let refreshing = false;
-  navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (!refreshing) { refreshing = true; window.location.reload(); }
-  });
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
-      .then(reg => reg.update())
-      .catch(() => {});
-  });
-}
-</script>
-</body>
-</html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4f6f9"><meta name="description" content="XAKER SIMULATOR — симулятор цифровой жизни, IT-карьеры и компьютерной инфраструктуры">
+<title>XAKER SIMULATOR — цифровая жизнь</title><link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css">
+</head><body><main class="app">
+<header class="topbar"><a class="brand" href="#" aria-label="XAKER SIMULATOR — главная"><span class="brand-mark"><svg><use href="./assets/icons.svg#monitor"></use></svg></span><span class="brand-copy"><b>XAKER SIMULATOR</b><small>ЦИФРОВАЯ ЖИЗНЬ · FOUNDATION</small></span></a><button class="icon-btn" id="saveBtn" aria-label="Сохранить игру" title="Сохранить игру"><svg><use href="./assets/icons.svg#save"></use></svg><span>Сохранить</span></button></header>
+<section id="mainMenu" class="menu-screen">
+<div class="hero"><div class="eyebrow"><span class="status-dot"></span> СИМУЛЯЦИЯ ГОТОВА К ЗАПУСКУ</div><h1>Построй свою<br><span>цифровую жизнь.</span></h1><p>Начни с нуля. Получи профессию, собери компьютер, развивай инфраструктуру и создай собственную IT-компанию.</p><div class="hero-facts"><div><b>01</b><span>Карьера и навыки</span></div><div><b>02</b><span>Компьютеры и серверы</span></div><div><b>03</b><span>Город и экономика</span></div></div></div>
+<div class="menu-card"><div class="menu-card-head"><span>НОВАЯ ИСТОРИЯ</span><span class="muted">XAKER SIMULATOR</span></div><div class="menu-buttons"><button class="primary-btn" id="newGameBtn"><svg><use href="./assets/icons.svg#play"></use></svg>Начать новую игру</button><button class="menu-btn" id="continueBtn"><svg><use href="./assets/icons.svg#rotate-ccw"></use></svg>Продолжить игру</button><button class="menu-btn" id="settingsBtn"><svg><use href="./assets/icons.svg#settings"></use></svg>Настройки</button><button class="menu-btn" id="authorBtn"><svg><use href="./assets/icons.svg#info"></use></svg>Об авторе</button></div><p class="menu-note">Это моя первая ИИ-игра. Разработка продолжается.</p></div></section>
+<section id="gameScreen" class="hidden"><div class="game-layout"><aside class="game-overview"><div class="status-head"><div class="player-block"><span class="eyebrow">ПЕРСОНАЖ</span><b id="playerName">Новичок</b><small id="dateText">День 1 · 08:00</small></div><div class="level-card"><span>УРОВЕНЬ</span><b id="levelText">1</b><small id="xpText">0 / 100 XP</small></div></div><div class="wallet-grid"><div class="money-row"><span>Игровой баланс</span><b id="moneyText">₽ 1 500</b></div><div class="money-row premium-row"><span>Премиум-баланс</span><b id="premiumText">0 кристаллов</b></div></div><div class="section-label">СОСТОЯНИЕ ПЕРСОНАЖА</div><div class="stats-grid" id="statsGrid"></div><div class="location-card"><span class="location-icon"><svg><use href="./assets/icons.svg#map-pin"></use></svg></span><span class="location-copy"><small>ТЕКУЩЕЕ МЕСТО</small><b id="locationText">Съёмная комната</b></span></div></aside>
+<section class="content-panel"><div class="panel-heading"><div><span class="eyebrow">АКТИВНОСТЬ</span><h2 id="sectionTitle">Работа и события</h2></div><span class="panel-status"><span class="status-dot"></span> В сети</span></div><div id="gameContent" class="game-content"></div></section></div>
+<nav class="bottom-nav" id="bottomNav" aria-label="Игровое меню">
+<button data-tab="work" class="active"><svg><use href="./assets/icons.svg#briefcase"></use></svg><span>Работа</span></button><button data-tab="dark"><svg><use href="./assets/icons.svg#shield-check"></use></svg><span>Миссии</span></button><button data-tab="home"><svg><use href="./assets/icons.svg#house"></use></svg><span>Дом</span></button><button data-tab="car"><svg><use href="./assets/icons.svg#car-front"></use></svg><span>Авто</span></button><button data-tab="market"><svg><use href="./assets/icons.svg#chart"></use></svg><span>Биржа</span></button><button data-tab="learn"><svg><use href="./assets/icons.svg#graduation"></use></svg><span>Учёба</span></button><button data-tab="shop"><svg><use href="./assets/icons.svg#shopping-bag"></use></svg><span>Магазин</span></button><button data-tab="pc"><svg><use href="./assets/icons.svg#monitor"></use></svg><span>Мой ПК</span></button></nav></section>
+<section id="settingsScreen" class="simple-screen hidden"><button class="back-btn" data-back><svg><use href="./assets/icons.svg#arrow-left"></use></svg>Назад</button><div class="simple-heading"><span class="eyebrow">ПАРАМЕТРЫ</span><h2>Настройки</h2><p>Настрой игровой процесс под себя.</p></div><div class="settings-card"><label class="setting-row" for="soundSetting"><span><b>Звуковые эффекты</b><small>Короткие звуки действий</small></span><input type="checkbox" id="soundSetting"></label><label class="setting-row" for="confirmSetting"><span><b>Подтверждать траты</b><small>Запрос перед покупкой</small></span><input type="checkbox" id="confirmSetting" checked></label><label class="setting-row" for="fastSetting"><span><b>Ускоренный текст</b><small>Сокращённые сообщения</small></span><input type="checkbox" id="fastSetting"></label><label class="setting-row" for="vibrateSetting"><span><b>Вибрация</b><small>Если устройство поддерживает</small></span><input type="checkbox" id="vibrateSetting"></label></div><button class="menu-btn danger" id="resetBtn">Сбросить сохранение</button><p class="storage-note">Сейчас прогресс хранится локально в браузере этого устройства. Облачная синхронизация будет отдельной задачей следующего этапа.</p></section>
+<section id="authorScreen" class="simple-screen hidden"><button class="back-btn" data-back><svg><use href="./assets/icons.svg#arrow-left"></use></svg>Назад</button><div class="author-card"><span class="author-avatar"><svg><use href="./assets/icons.svg#user-round"></use></svg></span><span class="eyebrow">АВТОР ПРОЕКТА</span><h2>Чалый Сергей Игоревич</h2><p>Это моя первая ИИ-игра — симулятор цифровой жизни и развития в IT.</p><small>XAKER SIMULATOR · FOUNDATION</small></div></section>
+<div id="toast" class="toast hidden" role="status" aria-live="polite"></div></main>
+<script src="game.js"></script><script>
+if("serviceWorker"in navigator){let refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(!refreshing){refreshing=true;window.location.reload();}});window.addEventListener("load",()=>{navigator.serviceWorker.register("./sw.js",{updateViaCache:"none"}).then(reg=>reg.update()).catch(()=>{});});}
+</script></body></html>
