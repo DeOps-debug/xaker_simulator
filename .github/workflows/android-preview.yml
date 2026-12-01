@@ -1,0 +1,60 @@
+name: Build XAKER SIMULATOR Preview APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [foundation/light-ui]
+    paths:
+      - "game/**"
+      - "package.json"
+      - "capacitor.config.json"
+      - ".github/workflows/android-preview.yml"
+permissions:
+  contents: read
+jobs:
+  build-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout preview branch
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+      - name: Run game smoke tests
+        run: npm run test:game
+      - name: Install Capacitor dependencies
+        run: npm install
+      - name: Generate Android project
+        run: npx cap add android
+      - name: Sync game files
+        run: npx cap sync android
+      - name: Set application label
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          p = Path("android/app/src/main/res/values/strings.xml")
+          s = p.read_text()
+          s = re.sub(r'<string name="app_name">.*?</string>', '<string name="app_name">XAKER SIMULATOR PREVIEW</string>', s)
+          p.write_text(s)
+          PY
+      - name: Build preview APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+      - name: Upload preview APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: XAKER-SIMULATOR-PREVIEW-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
