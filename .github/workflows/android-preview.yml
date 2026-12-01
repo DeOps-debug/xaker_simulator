@@ -43,7 +43,7 @@ jobs:
           p = Path("android/variables.gradle")
           s = p.read_text()
           for key in ("compileSdkVersion", "targetSdkVersion"):
-              pattern = rf"({key}\s*=\s*)\\d+"
+              pattern = rf"({key}\s*=\s*)\d+"
               s, count = re.subn(pattern, rf"\g<1>36", s)
               if count != 1:
                   raise SystemExit(f"Could not set {key} to API 36 in {p}")
