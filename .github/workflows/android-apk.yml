@@ -1,0 +1,73 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "game/**"
+      - "package.json"
+      - "capacitor.config.json"
+      - ".github/workflows/android-apk.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Install Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Install Capacitor
+        run: npm install
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Sync game files
+        run: npx cap sync android
+
+      - name: Set application label
+        run: |
+          sed -i 's/<string name="app_name">.*<\\/string>/<string name="app_name">XAKER SIMULATOR<\\/string>/' android/app/src/main/res/values/strings.xml
+          sed -i 's/<string name="title_activity_main">.*<\\/string>/<string name="title_activity_main">XAKER SIMULATOR<\\/string>/' android/app/src/main/res/values/strings.xml
+
+      - name: Build installable APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Publish APK release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: android-v1.0.${{ github.run_number }}
+          name: XAKER SIMULATOR Android v1.0.${{ github.run_number }}
+          body: |
+            Android APK build of XAKER SIMULATOR.
+            Install the APK on your Android phone. This is a direct-install debug-signed build.
+          files: android/app/build/outputs/apk/debug/app-debug.apk
+          make_latest: true
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XAKER-SIMULATOR-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30
