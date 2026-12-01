@@ -1,7 +1,7 @@
 {
-  "name": "XAKER SIMULATOR",
-  "short_name": "XAKER",
-  "description": "Текстовый симулятор хакера — MVP_01",
+  "name": "XAKER SIMULATOR MVP_06",
+  "short_name": "XAKER SIM",
+  "description": "Академия, сюжетная кампания и жизнь в X-Net",
   "lang": "ru",
   "start_url": "./index.html",
   "scope": "./",
