@@ -21,3 +21,18 @@
 .pc-window form{display:grid;gap:6px}
 .pc-back{margin-bottom:5px}
 @media(max-width:370px){.pc-apps{grid-template-columns:repeat(3,minmax(0,1fr))}.pc-status{font-size:9px}}
+
+
+/* X-TECH component store */
+.shop-cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:300px;overflow-y:auto;padding:2px;margin:8px 0 12px}
+.shop-cat{background:#0b1b14;border:1px solid #214b38;border-radius:5px;color:#8fbba1;padding:9px 7px;text-align:left;font:11px 'Share Tech Mono';min-height:38px}
+.shop-cat.active{border-color:var(--green);background:#123a27;color:var(--green);box-shadow:inset 0 0 12px #1cff8720}
+.shop-products{display:grid;gap:9px}
+.shop-product{display:flex;align-items:center;gap:12px;min-width:0;margin-bottom:10px}
+.shop-product-icon{width:72px;height:66px;flex:0 0 72px;display:grid;place-items:center;border:1px solid #24533d;border-radius:6px;background:radial-gradient(circle,#173c29,#07130d);color:#65ffa7}
+.part-icon{width:62px;height:56px;filter:drop-shadow(0 0 5px #39e88b55)}
+.shop-product-info{min-width:0}
+.shop-product-info h3{font-size:15px;line-height:1.2}
+.shop-product-info p{font-size:12px;margin:5px 0}
+.pc-part-card{padding:10px;background:linear-gradient(120deg,#0b1915,#0d2119)}
+@media(min-width:600px){.shop-cats{grid-template-columns:repeat(3,minmax(0,1fr));max-height:250px}}
