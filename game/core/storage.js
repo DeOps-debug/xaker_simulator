@@ -1,0 +1,2 @@
+/* Local save adapter. Keeps the existing save key for backward compatibility. */
+(function(){const KEY='xaker_simulator_mvp01';window.XakerStorage=Object.freeze({key:KEY,read(){try{const raw=localStorage.getItem(KEY);return raw?JSON.parse(raw):null;}catch(error){return null;}},write(state){localStorage.setItem(KEY,JSON.stringify(state));},clear(){localStorage.removeItem(KEY);},has(){try{return localStorage.getItem(KEY)!==null;}catch(error){return false;}}});})();
