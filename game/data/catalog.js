@@ -64,7 +64,24 @@ const pcCatalog=[
 {"id":"router_pro","cat":"network","name":"Маршрутизатор 10 Гбит/с","desc":"Игровая сетевая карта","price":18000,"icon":"network"},
 {"id":"capture","cat":"network","name":"Плата захвата и анализа трафика","desc":"Игровой сетевой модуль","price":12500,"icon":"network"},
 {"id":"ups","cat":"power","name":"ИБП 3000 ВА","desc":"Резервное питание","price":65000,"icon":"psu"}];
-const shopCategoryIcons={inventory:'boxes',premium:'sparkles',food:'utensils',fun:'ticket',internet:'wifi',gpu:'gpu',cpu:'cpu',motherboard:'motherboard',ram:'memory',storage:'hard-drive',power:'power-supply',cooling:'fan',case:'computer-case',peripherals:'monitor',network:'network',home:'house',transport:'car-front'};
-const shopCategories=[['inventory','Мой инвентарь'],['premium','Донат и награды'],['food','Еда и вода'],['fun','Развлечения'],['internet','Интернет-провайдеры'],['gpu','Видеокарты'],['cpu','Процессоры'],['motherboard','Материнские платы'],['ram','Оперативная память'],['storage','HDD и SSD'],['power','Блоки питания'],['cooling','Охлаждение'],['case','Корпуса'],['peripherals','Мониторы и периферия'],['network','Сеть и звук'],['home','Недвижимость'],['transport','Транспорт']];
+
+{id:'laptop_basic',cat:'laptop',name:'Ноутбук офисный 8 ГБ',desc:'Базовая модель для учёбы и удалённой работы',price:35000,icon:'laptop'},
+{id:'laptop_game',cat:'laptop',name:'Ноутбук игровой RTX',desc:'Мобильная рабочая станция для тяжёлых задач',price:185000,icon:'laptop'},
+{id:'laptop_work',cat:'laptop',name:'Ноутбук Workstation Pro',desc:'Профессиональная мобильная система',price:265000,icon:'laptop'},
+{id:'printer_basic',cat:'peripherals',name:'Лазерный принтер',desc:'Печать документов для офиса',price:8900,icon:'printer'},
+{id:'monitor_ultra',cat:'peripherals',name:'Ультраширокий монитор 34 дюйма',desc:'Профессиональный рабочий дисплей',price:72000,icon:'monitor'},
+{id:'router_mesh',cat:'network',name:'Mesh Wi-Fi система',desc:'Покрытие сети для офиса и дома',price:14500,icon:'wifi'},
+{id:'router_enterprise',cat:'network',name:'Корпоративный маршрутизатор',desc:'Маршрутизация и сегментация сети',price:68000,icon:'network'},
+{id:'software_ide',cat:'software',name:'Лицензия IDE Pro',desc:'Игровая лицензия среды разработки',price:6500,icon:'code'},
+{id:'software_design',cat:'software',name:'Пакет графического дизайна',desc:'Инструменты для дизайна интерфейсов',price:9200,icon:'image'},
+{id:'software_security',cat:'software',name:'Пакет защиты Endpoint',desc:'Лицензия игровой системы защиты',price:12500,icon:'shield'},
+{id:'office_desk',cat:'office',name:'Рабочий стол',desc:'Мебель для домашнего офиса',price:7800,icon:'briefcase'},
+{id:'office_chair',cat:'office',name:'Эргономичное кресло',desc:'Удобство при длительной работе',price:12500,icon:'armchair'},
+{id:'office_rack',cat:'office',name:'Серверный шкаф',desc:'Организация серверного оборудования',price:45000,icon:'server'},
+{id:'tool_kit',cat:'tools',name:'Набор инструментов для ПК',desc:'Отвёртки, антистатический браслет и расходники',price:2800,icon:'wrench'},
+{id:'tool_meter',cat:'tools',name:'Цифровой мультиметр',desc:'Диагностика питания и оборудования',price:3900,icon:'activity'},
+{id:'tool_thermal',cat:'tools',name:'Термопаста и комплект обслуживания',desc:'Регламентное обслуживание ПК',price:950,icon:'thermometer'}
+const shopCategoryIcons={inventory:'boxes',premium:'sparkles',food:'utensils',fun:'ticket',internet:'wifi',gpu:'gpu',cpu:'cpu',motherboard:'motherboard',ram:'memory',storage:'hard-drive',power:'power-supply',cooling:'fan',case:'computer-case',peripherals:'monitor',network:'network',laptop:'laptop',software:'code',office:'briefcase',tools:'wrench',home:'house',transport:'car-front'};
+const shopCategories=[['inventory','Мой инвентарь'],['premium','Донат и награды'],['food','Еда и вода'],['fun','Развлечения'],['internet','Интернет-провайдеры'],['gpu','Видеокарты'],['cpu','Процессоры'],['motherboard','Материнские платы'],['ram','Оперативная память'],['storage','HDD и SSD'],['power','Блоки питания'],['cooling','Охлаждение'],['case','Корпуса'],['peripherals','Мониторы и периферия'],['network','Сеть и звук'],['laptop','Ноутбуки'],['software','Программы и лицензии'],['office','Офис и мебель'],['tools','Инструменты'],['home','Недвижимость'],['transport','Транспорт']];
 return { pcCatalog, shopCategories, shopCategoryIcons };
 })();
