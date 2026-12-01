@@ -6,7 +6,9 @@ This stage keeps the existing game controller and save format working while intr
 1. `core/math.js` — shared numeric helpers.
 2. `core/storage.js` — local save adapter. It intentionally keeps the existing `xaker_simulator_mvp01` key so existing browser saves remain readable.
 3. `data/catalog.js` — PC hardware catalog and shop category metadata.
-4. `game.js` — current game controller and gameplay systems.
+4. `systems/world.js` — districts, NPCs, contracts and server data.
+5. `systems/hardware.js` — socket, RAM, PSU compatibility, power and thermal calculations.
+6. `game.js` — current game controller and gameplay systems.
 
 ## Compatibility rules
 - Do not rename the save key without a migration.
@@ -37,3 +39,10 @@ This stage keeps the existing game controller and save format working while intr
 Run `npm run test:game` with Node.js 20+. The smoke suite checks JavaScript syntax, catalog/world data, icon references, runtime script order, service-worker precache and the core progression gates.
 
 - `systems/hardware.js` — socket, RAM-generation, PSU wattage, cooling and compute-score model; inventory supports replacing installed parts.
+
+
+## Interactive world and hardware
+- The city screen renders six clickable districts with walking, bus and car travel actions.
+- Starter PC uses an Intel LGA1151 + DDR4-compatible board; older saves are migrated without resetting progress.
+- Component installation and replacement are checked against CPU socket, memory generation and PSU headroom.
+- The hardware module is loaded before the controller and precached by the PWA service worker.
