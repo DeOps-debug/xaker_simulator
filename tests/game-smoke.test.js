@@ -56,3 +56,6 @@ test('component replacement is supported in inventory',()=>{
  const g=read('game/game.js');
  for(const slot of ['motherboard','cpu','ram','gpu','power'])assert.ok(g.includes('pc_replace_'+slot),'replacement '+slot);
 });
+
+test('starter computer uses compatible Intel socket and DDR4 memory',()=>{const context={window:{}};vm.runInNewContext(read('game/systems/hardware.js'),context);const h=context.window.XakerHardware;assert.equal(h.canInstall('cpu',{id:'cpu_basic'},{motherboard:{id:'mb_entry'}}).ok,true);assert.equal(h.canInstall('ram',{id:'ram_8'},{motherboard:{id:'mb_entry'}}).ok,true);assert.ok(read('game/game.js').includes("motherboard:{id:'mb_entry'"));});
+test('city screen includes a responsive clickable district map',()=>{const g=read('game/game.js'),css=read('game/style.css');assert.ok(g.includes('city-map-point')&&g.includes('city_travel_walk_'));assert.ok(css.includes('.city-map-wrap')&&css.includes('.city-map-point'));});
