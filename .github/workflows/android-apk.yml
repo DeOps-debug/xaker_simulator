@@ -51,8 +51,12 @@ jobs:
           from pathlib import Path
           import re
           p = Path("android/app/src/main/res/values/strings.xml")
-          s = p.read_text()
-          s = re.sub(r'(<string name="app_name">).*?(</string>)', r'\\1XAKER SIMULATOR\\2', s)
+          p.parent.mkdir(parents=True, exist_ok=True)
+          s = p.read_text() if p.exists() else '<?xml version="1.0" encoding="utf-8"?>\\n<resources>\\n</resources>\\n'
+          if re.search(r'<string name="app_name">.*?</string>', s):
+              s = re.sub(r'<string name="app_name">.*?</string>', '<string name="app_name">XAKER SIMULATOR</string>', s)
+          else:
+              s = s.replace('</resources>', '    <string name="app_name">XAKER SIMULATOR</string>\\n</resources>')
           p.write_text(s)
           PY
 
