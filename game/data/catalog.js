@@ -660,5 +660,6 @@ const pcCatalog=[
 ];
 const shopCategoryIcons={inventory:'boxes',premium:'sparkles',food:'utensils',fun:'ticket',internet:'wifi',gpu:'gpu',cpu:'cpu',motherboard:'motherboard',ram:'memory',storage:'hard-drive',power:'power-supply',cooling:'fan',case:'computer-case',peripherals:'monitor',network:'network',laptop:'laptop',software:'code',office:'briefcase',tools:'wrench',home:'house',transport:'car-front'};
 const shopCategories=[['inventory','Мой инвентарь'],['premium','Донат и награды'],['food','Еда и вода'],['fun','Развлечения'],['internet','Интернет-провайдеры'],['gpu','Видеокарты'],['cpu','Процессоры'],['motherboard','Материнские платы'],['ram','Оперативная память'],['storage','HDD и SSD'],['power','Блоки питания'],['cooling','Охлаждение'],['case','Корпуса'],['peripherals','Мониторы и периферия'],['network','Сеть и звук'],['laptop','Ноутбуки'],['software','Программы и лицензии'],['office','Офис и мебель'],['tools','Инструменты'],['home','Недвижимость'],['transport','Транспорт']];
-return { pcCatalog, shopCategories, shopCategoryIcons };
+const uniqueCatalog=[...new Map(pcCatalog.map(item=>[item.id,item])).values()];
+return { pcCatalog:uniqueCatalog, shopCategories, shopCategoryIcons };
 })();
