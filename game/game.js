@@ -110,7 +110,7 @@ network:'<rect x="29" y="8" width="22" height="15" rx="2"/><rect x="8" y="49" wi
 return '<svg class="part-icon" viewBox="0 0 80 72" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'+(shapes[type]||shapes.cpu)+'</g></svg>';
 }
 function shopView(){
-const cat=state.shopCategory||'food';
+const cat=state.shopCategory==='pc'?'gpu':(state.shopCategory||'food');
 const cats=shopCategories.map(([id,n])=>'<button class="shop-cat '+(cat===id?'active':'')+'" data-shop-cat="'+id+'">'+(cat===id?'▸ ':'')+n+'</button>').join('');
 let products='';
 if(cat==='food')products=[['food','Продукты питания','Восстанавливают сытость',120,'food'],['water','Бутылка воды','Восстанавливает жажду',50,'water']].map(([id,n,d,p])=>'<div class="action-card"><div class="shop-product"><span class="shop-product-icon">'+partIcon(id==='water'?'water':'food')+'</span><div><h3>'+n+'</h3><p>'+d+'</p><div class="action-meta">₽'+p.toLocaleString('ru-RU')+'</div></div></div><button class="action-btn" data-buy="'+id+'">КУПИТЬ</button></div>').join('');
