@@ -5,6 +5,7 @@ on:
     branches: [foundation/light-ui]
     paths:
       - "game/**"
+      - "tests/**"
       - "package.json"
       - "capacitor.config.json"
       - ".github/workflows/android-release-aab.yml"
