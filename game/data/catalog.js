@@ -63,8 +63,7 @@ const pcCatalog=[
 {"id":"monitor_4k","cat":"peripherals","name":"Монитор 4K 144 Гц","desc":"Профессиональный дисплей","price":59000,"icon":"monitor"},
 {"id":"router_pro","cat":"network","name":"Маршрутизатор 10 Гбит/с","desc":"Игровая сетевая карта","price":18000,"icon":"network"},
 {"id":"capture","cat":"network","name":"Плата захвата и анализа трафика","desc":"Игровой сетевой модуль","price":12500,"icon":"network"},
-{"id":"ups","cat":"power","name":"ИБП 3000 ВА","desc":"Резервное питание","price":65000,"icon":"psu"}];
-
+{"id":"ups","cat":"power","name":"ИБП 3000 ВА","desc":"Резервное питание","price":65000,"icon":"psu"},
 {id:'laptop_basic',cat:'laptop',name:'Ноутбук офисный 8 ГБ',desc:'Базовая модель для учёбы и удалённой работы',price:35000,icon:'laptop'},
 {id:'laptop_game',cat:'laptop',name:'Ноутбук игровой RTX',desc:'Мобильная рабочая станция для тяжёлых задач',price:185000,icon:'laptop'},
 {id:'laptop_work',cat:'laptop',name:'Ноутбук Workstation Pro',desc:'Профессиональная мобильная система',price:265000,icon:'laptop'},
@@ -80,7 +79,7 @@ const pcCatalog=[
 {id:'office_rack',cat:'office',name:'Серверный шкаф',desc:'Организация серверного оборудования',price:45000,icon:'server'},
 {id:'tool_kit',cat:'tools',name:'Набор инструментов для ПК',desc:'Отвёртки, антистатический браслет и расходники',price:2800,icon:'wrench'},
 {id:'tool_meter',cat:'tools',name:'Цифровой мультиметр',desc:'Диагностика питания и оборудования',price:3900,icon:'activity'},
-{id:'tool_thermal',cat:'tools',name:'Термопаста и комплект обслуживания',desc:'Регламентное обслуживание ПК',price:950,icon:'thermometer'}
+{id:'tool_thermal',cat:'tools',name:'Термопаста и комплект обслуживания',desc:'Регламентное обслуживание ПК',price:950,icon:'thermometer'}];
 const shopCategoryIcons={inventory:'boxes',premium:'sparkles',food:'utensils',fun:'ticket',internet:'wifi',gpu:'gpu',cpu:'cpu',motherboard:'motherboard',ram:'memory',storage:'hard-drive',power:'power-supply',cooling:'fan',case:'computer-case',peripherals:'monitor',network:'network',laptop:'laptop',software:'code',office:'briefcase',tools:'wrench',home:'house',transport:'car-front'};
 const shopCategories=[['inventory','Мой инвентарь'],['premium','Донат и награды'],['food','Еда и вода'],['fun','Развлечения'],['internet','Интернет-провайдеры'],['gpu','Видеокарты'],['cpu','Процессоры'],['motherboard','Материнские платы'],['ram','Оперативная память'],['storage','HDD и SSD'],['power','Блоки питания'],['cooling','Охлаждение'],['case','Корпуса'],['peripherals','Мониторы и периферия'],['network','Сеть и звук'],['laptop','Ноутбуки'],['software','Программы и лицензии'],['office','Офис и мебель'],['tools','Инструменты'],['home','Недвижимость'],['transport','Транспорт']];
 return { pcCatalog, shopCategories, shopCategoryIcons };
