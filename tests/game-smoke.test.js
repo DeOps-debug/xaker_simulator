@@ -1,0 +1,44 @@
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const vm=require('node:vm');
+const path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const read=p=>fs.readFileSync(path.join(root,p),'utf8');
+test('game controller and runtime modules parse',()=>{
+ for(const p of ['game/game.js','game/core/math.js','game/core/storage.js','game/data/catalog.js','game/systems/world.js','game/sw.js'])assert.doesNotThrow(()=>new Function(read(p)),p);
+});
+test('world data has playable districts, NPCs, contracts and servers',()=>{
+ const context={window:{}};vm.runInNewContext(read('game/systems/world.js'),context);
+ const w=context.window.XakerWorld;
+ assert.equal(w.districts.length,6);assert.ok(w.npcs.length>=10);assert.ok(w.contracts.length>=6);assert.equal(w.servers.length,4);
+ assert.equal(new Set(w.districts.map(x=>x.id)).size,w.districts.length);
+});
+test('shop catalog has unique products and all declared categories',()=>{
+ const context={window:{}};vm.runInNewContext(read('game/data/catalog.js'),context);
+ const c=context.window.XakerCatalog;
+ assert.ok(c.pcCatalog.length>=55);
+ assert.equal(new Set(c.pcCatalog.map(x=>x.id)).size,c.pcCatalog.length);
+ const cats=new Set(c.shopCategories.map(x=>x[0]));
+ for(const p of c.pcCatalog)assert.ok(cats.has(p.cat),'missing category '+p.cat);
+});
+test('HTML loads world data before game controller and SW precaches it',()=>{
+ const html=read('game/index.html'),sw=read('game/sw.js');
+ assert.ok(html.indexOf('./systems/world.js')<html.indexOf('src="game.js"'));
+ assert.ok(sw.includes('./systems/world.js'));
+});
+test('every referenced SVG icon exists',()=>{
+ const svg=read('game/assets/icons.svg');
+ const ids=new Set([...svg.matchAll(/<symbol[^>]+id="([^"]+)"/g)].map(x=>x[1]));
+ const source=read('game/index.html')+'\n'+read('game/game.js');
+ for(const m of source.matchAll(/icons\.svg#([a-z0-9-]+)/g))assert.ok(ids.has(m[1]),'missing icon '+m[1]);
+});
+test('approved progression gates and major systems are present',()=>{
+ const g=read('game/game.js');
+ for(const marker of ['career_promote','от 5 000','от 3 000','pc_program_sell_','function cityView()','function bankView()','function businessView()','function achievementsView()','function serverHourlyIncome()','city_travel_car_','Налог компании 6%'])assert.ok(g.includes(marker),'missing '+marker);
+ assert.ok(g.includes("pcPower:300"));assert.ok(g.includes("food:2,water:2"));
+});
+test('navigation includes all major world screens',()=>{
+ const h=read('game/index.html');
+ for(const tab of ['work','dark','home','car','market','learn','shop','pc','city','business','bank','achievements'])assert.ok(h.includes('data-tab="'+tab+'"'),'missing tab '+tab);
+});
