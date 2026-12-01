@@ -72,3 +72,5 @@ test('preview Android workflow builds APK from foundation branch without publish
  assert.ok(y.includes('actions/upload-artifact@v4'));
  assert.ok(!y.includes('action-gh-release'));
 });
+
+test('dark-market jobs are work opportunities, not story missions, and require 5000 PC power',()=>{const g=read('game/game.js');const w=g.slice(g.indexOf('function workView()'),g.indexOf('const missions='));const d=g.slice(g.indexOf('function darkView()'),g.indexOf('function homeView()'));assert.ok(w.includes('РАБОТА НА ТЁМНОМ РЫНКЕ'));assert.ok(w.includes('Number(state.pcPower||0)>=5000'));assert.ok(!d.includes('ЗАКАЗЫ ТЁМНОГО РЫНКА'));assert.ok(d.includes('СЮЖЕТНАЯ КАМПАНИЯ'));assert.ok(g.includes("dark:'СЮЖЕТНЫЕ МИССИИ'"));});
