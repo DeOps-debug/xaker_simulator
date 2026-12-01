@@ -218,6 +218,7 @@ document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',(
 $('saveBtn').addEventListener('click',save);
 $('resetBtn').addEventListener('click',()=>{if(confirm('Удалить сохранение и настройки?')){window.XakerStorage.clear();state=clone(defaults);toast('Сохранение сброшено');show('mainMenu')}});
 $('bottomNav').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)render(b.dataset.tab)});
+document.getElementById('desktopShortcuts').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b)render(b.dataset.tab)});
 bindSettings();
 let realSeconds=0;setInterval(()=>{if(!$('gameScreen').classList.contains('hidden')){time(1);realSeconds++;$('dateText').textContent='День '+state.day+' · '+String(state.hour).padStart(2,'0')+':00';$('moneyText').textContent='₽ '+state.money.toLocaleString('ru-RU');if($('premiumText'))$('premiumText').textContent=Number(state.premium||0).toLocaleString('ru-RU')+' кристаллов';renderStats();if(realSeconds%15===0)saveSilent();}},1000);
 $('continueBtn').classList.toggle('hidden',!window.XakerStorage.has());
