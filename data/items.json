@@ -1,0 +1,14 @@
+{
+  "currency": "RUB",
+  "items": [
+    {"id":"food","name":"Продукты питания","price":120,"effect":{"hunger":35}},
+    {"id":"water","name":"Бутылка воды","price":50,"effect":{"thirst":40}},
+    {"id":"pc","name":"Комплектующие ПК","price":1500,"effect":{"skill":1}}
+  ],
+  "future_items": [
+    {"id":"gaming_pc","name":"Игровой компьютер","price":25000},
+    {"id":"server","name":"Домашний сервер","price":40000},
+    {"id":"apartment","name":"Квартира","price":25000},
+    {"id":"car","name":"Подержанный автомобиль","price":12000}
+  ]
+}
