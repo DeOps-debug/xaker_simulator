@@ -13,3 +13,6 @@
 .desktop-shortcut small{color:var(--muted);font-size:9px;line-height:1.2}
 @media(max-width:899px){.desktop-shortcuts{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:12px 0}.desktop-shortcut{min-height:88px}}
 @media(max-width:560px){.desktop-shortcuts{padding:7px;gap:4px}.desktop-shortcut{min-height:80px;padding:6px 2px}.shortcut-icon{width:36px;height:36px;border-radius:10px}.shortcut-icon svg{width:20px;height:20px}.desktop-shortcut b{font-size:10px}.desktop-shortcut small{font-size:8px}}
+
+/* Single navigation system: the desktop shortcut launcher replaces the duplicate bottom menu on every screen. */
+#bottomNav{display:none!important}
