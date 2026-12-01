@@ -1,0 +1,13 @@
+{
+  "jobs": [
+    {"id":"delivery","name":"Доставка заказов","reward":350,"xp":18,"hours":2},
+    {"id":"support","name":"Техподдержка","reward":500,"xp":25,"hours":3},
+    {"id":"freelance","name":"Настройка ПК","reward":700,"xp":35,"hours":3}
+  ],
+  "simulated_missions": [
+    {"id":"lab","name":"Учебный стенд","reward":450,"xp":35,"hours":2,"min_level":1},
+    {"id":"trace","name":"Цифровой след","reward":900,"xp":55,"hours":3,"min_level":2},
+    {"id":"defense","name":"Защита учебной сети","reward":1800,"xp":90,"hours":4,"min_level":4}
+  ],
+  "note":"Все киберзадания вымышленные и выполняются только в игровой симуляции."
+}
