@@ -6,7 +6,7 @@ const path=require('node:path');
 const root=path.resolve(__dirname,'..');
 const read=p=>fs.readFileSync(path.join(root,p),'utf8');
 test('game controller and runtime modules parse',()=>{
- for(const p of ['game/game.js','game/core/math.js','game/core/storage.js','game/data/catalog.js','game/systems/world.js','game/sw.js'])assert.doesNotThrow(()=>new Function(read(p)),p);
+ for(const p of ['game/game.js','game/core/math.js','game/core/storage.js','game/data/catalog.js','game/systems/world.js','game/systems/hardware.js','game/sw.js'])assert.doesNotThrow(()=>new Function(read(p)),p);
 });
 test('world data has playable districts, NPCs, contracts and servers',()=>{
  const context={window:{}};vm.runInNewContext(read('game/systems/world.js'),context);
@@ -24,8 +24,8 @@ test('shop catalog has unique products and all declared categories',()=>{
 });
 test('HTML loads world data before game controller and SW precaches it',()=>{
  const html=read('game/index.html'),sw=read('game/sw.js');
- assert.ok(html.indexOf('./systems/world.js')<html.indexOf('src="game.js"'));
- assert.ok(sw.includes('./systems/world.js'));
+ assert.ok(html.indexOf('./systems/world.js')<html.indexOf('./systems/hardware.js'));assert.ok(html.indexOf('./systems/hardware.js')<html.indexOf('src="game.js"'));
+ assert.ok(sw.includes('./systems/world.js'));assert.ok(sw.includes('./systems/hardware.js'));
 });
 test('every referenced SVG icon exists',()=>{
  const svg=read('game/assets/icons.svg');
@@ -41,4 +41,18 @@ test('approved progression gates and major systems are present',()=>{
 test('navigation includes all major world screens',()=>{
  const h=read('game/index.html');
  for(const tab of ['work','dark','home','car','market','learn','shop','pc','city','business','bank','achievements'])assert.ok(h.includes('data-tab="'+tab+'"'),'missing tab '+tab);
+});
+
+test('hardware model enforces sockets, memory types and PSU limits',()=>{
+ const context={window:{}};vm.runInNewContext(read('game/systems/hardware.js'),context);
+ const h=context.window.XakerHardware;
+ assert.equal(h.canInstall('cpu',{id:'cpu_pro'},{motherboard:{id:'mb_pro'}}).ok,true);
+ assert.equal(h.canInstall('cpu',{id:'cpu_mid'},{motherboard:{id:'mb_pro'}}).ok,false);
+ assert.equal(h.canInstall('ram',{id:'ram_128'},{motherboard:{id:'mb_basic'}}).ok,false);
+ assert.equal(h.canInstall('gpu',{id:'gpu_ai'},{motherboard:{id:'mb_ai'},cpu:{id:'cpu_thread'},power:{id:'psu_500'}}).ok,false);
+ assert.ok(h.calculatePower({cpu:{id:'cpu_epyc'},motherboard:{id:'mb_server'},ram:{id:'ram_128'}})>300);
+});
+test('component replacement is supported in inventory',()=>{
+ const g=read('game/game.js');
+ for(const slot of ['motherboard','cpu','ram','gpu','power'])assert.ok(g.includes('pc_replace_'+slot),'replacement '+slot);
 });
